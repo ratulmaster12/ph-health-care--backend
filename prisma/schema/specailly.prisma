@@ -1,0 +1,16 @@
+model Specially {
+  id          String  @id @default(ulid())
+  title       String  @unique @db.VarChar(100)
+  description String? @db.Text
+  icon        String? @db.VarChar(235)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  isDeleted Boolean  @default(false)
+  deletedAt DateTime?
+
+  @@index([isDeleted], name: "idx-specially_isDeleted")
+  @@index([title], name: "idx_specially_title")
+  @@map("Specially")
+}
